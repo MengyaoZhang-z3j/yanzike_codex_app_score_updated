@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>因地制宜兴农业 · 数智探究武夷茶</title>
+  <style>
+    :root{
+      --green:#2f7d4f;
+      --green-dark:#1f5f3b;
+      --green-light:#eaf6ef;
+      --tea:#b98645;
+      --cream:#fffaf0;
+      --line:#d9e7dd;
+      --text:#1f2d25;
+      --muted:#65746b;
+      --red:#c44747;
+      --orange:#e19732;
+      --blue:#3678b8;
+      --shadow:0 14px 35px rgba(27,83,49,.12);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 5%, rgba(84,151,105,.18), transparent 32%),
+        radial-gradient(circle at 90% 10%, rgba(185,134,69,.18), transparent 26%),
+        linear-gradient(180deg,#f6fbf7 0%,#fffaf0 100%);
+      line-height:1.65;
+    }
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:rgba(255,255,255,.88);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      max-width:1180px;
+      margin:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:12px 20px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+      color:var(--green-dark);
+    }
+    .brand-badge{
+      width:38px;height:38px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      background:linear-gradient(135deg,var(--green),#80b36c);
+      box-shadow:0 8px 18px rgba(47,125,79,.22);
+    }
+    .nav-actions{display:flex;gap:10px;flex-wrap:wrap}
+    button,.btn{
+      border:0;
+      border-radius:999px;
+      padding:10px 18px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.2s;
+      font-family:inherit;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--green),var(--green-dark));
+      color:#fff;
+      box-shadow:0 10px 20px rgba(47,125,79,.22);
+    }
+    .btn-secondary{
+      background:#fff;
+      color:var(--green-dark);
+      border:1px solid var(--line);
+    }
+    .btn-warn{
+      background:#fff4df;
+      color:#8a560e;
+      border:1px solid #f1d8a8;
+    }
+    .btn-danger{
+      background:#fff0f0;
+      color:#a93232;
+      border:1px solid #f0caca;
+    }
+    button:hover,.btn:hover{transform:translateY(-1px);filter:brightness(1.02)}
+    button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .wrap{
+      max-width:1180px;
+      margin:auto;
+      padding:26px 20px 60px;
+    }
+    .hero{
+      display:grid;
+      grid-template-columns:1.25fr .75fr;
+      gap:22px;
+      align-items:stretch;
+      margin-top:8px;
+    }
+    .card{
+      background:rgba(255,255,255,.92);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .hero-main{
+      padding:36px;
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-main::after{
+      content:"";
+      position:absolute;
+      width:230px;height:230px;
+      border-radius:50%;
+      background:rgba(47,125,79,.08);
+      right:-60px;bottom:-85px;
+    }
+    .eyebrow{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:5px 12px;
+      border-radius:999px;
+      background:var(--green-light);
+      color:var(--green-dark);
+      font-weight:700;
+      font-size:14px;
+    }
+    h1{
+      margin:16px 0 10px;
+      font-size:38px;
+      line-height:1.2;
+      color:#173d28;
+      letter-spacing:.5px;
+    }
+    .subtitle{
+      font-size:18px;
+      color:var(--muted);
+      max-width:720px;
+    }
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin:22px 0 0;
+    }
+    .chip{
+      padding:8px 13px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid var(--line);
+      color:var(--green-dark);
+      font-weight:700;
+      font-size:14px;
+    }
+    .hero-side{
+      padding:24px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      min-height:310px;
+      background:linear-gradient(160deg,#ffffff,#eef8ef);
+    }
+    .cycle{
+      display:grid;
+      gap:12px;
+    }
+    .cycle-item{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:13px;
+      border-radius:16px;
+      background:#fff;
+      border:1px solid var(--line);
+    }
+    .icon{
+      width:42px;height:42px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-weight:900;
+      flex:0 0 auto;
+    }
+    .icon.summer{background:linear-gradient(135deg,#5aa469,#2f7d4f)}
+    .icon.winter{background:linear-gradient(135deg,#e0b757,#b98645)}
+    .icon.smart{background:linear-gradient(135deg,#4e9cd8,#3678b8)}
+    .section{
+      margin-top:22px;
+      padding:26px;
+    }
+    .section-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:14px;
+      margin-bottom:18px;
+    }
+    h2{
+      margin:0;
+      color:#173d28;
+      font-size:24px;
+    }
+    h3{margin:0 0 8px;color:#173d28}
+    .score-pill{
+      background:#fff7e6;
+      border:1px solid #f2d8a8;
+      color:#8a560e;
+      border-radius:999px;
+      padding:6px 12px;
+      font-weight:800;
+      white-space:nowrap;
+    }
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+    }
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+    }
+    label{
+      font-weight:700;
+      color:#284335;
+      display:block;
+      margin-bottom:6px;
+    }
+    input,select,textarea{
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px 13px;
+      font:inherit;
+      background:#fff;
+      color:var(--text);
+      outline:none;
+    }
+    input:focus,select:focus,textarea:focus{
+      border-color:#82b996;
+      box-shadow:0 0 0 3px rgba(47,125,79,.12);
+    }
+    textarea{min-height:128px;resize:vertical}
+    .info-box{
+      background:var(--green-light);
+      border:1px solid #d4e8d9;
+      border-radius:16px;
+      padding:16px;
+      color:#315d42;
+    }
+    .task{
+      margin-top:18px;
+      padding:22px;
+      border-radius:var(--radius);
+      border:1px solid var(--line);
+      background:#fff;
+    }
+    .select-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+      margin-top:12px;
+    }
+    .feedback{
+      display:none;
+      margin-top:14px;
+      padding:14px 16px;
+      border-radius:16px;
+      background:#f1f8f3;
+      border:1px solid #cce5d4;
+      color:#255b38;
+      font-weight:700;
+    }
+    .feedback.show{display:block}
+    .feedback.bad{
+      background:#fff4f4;
+      border-color:#efcccc;
+      color:#9d3030;
+    }
+    .drag-layout{
+      display:grid;
+      grid-template-columns:1fr 1.3fr;
+      gap:16px;
+      align-items:start;
+    }
+    .cards-bank,.drop-grid{
+      border-radius:16px;
+      border:1px dashed #bbd5c3;
+      background:#fbfffc;
+      padding:14px;
+      min-height:150px;
+    }
+    .cards-bank{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .mini-card{
+      user-select:none;
+      cursor:grab;
+      padding:8px 11px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:999px;
+      font-size:14px;
+      font-weight:700;
+      box-shadow:0 6px 12px rgba(31,95,59,.07);
+    }
+    .mini-card:active{cursor:grabbing}
+    .drop-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      border-style:solid;
+    }
+    .drop-zone{
+      min-height:210px;
+      border-radius:16px;
+      border:1px dashed #b8d1bf;
+      background:#fff;
+      padding:12px;
+    }
+    .drop-zone.over{
+      background:#eef8ef;
+      border-color:var(--green);
+    }
+    .drop-zone h4{
+      margin:0 0 10px;
+      text-align:center;
+      color:var(--green-dark);
+      border-bottom:1px solid var(--line);
+      padding-bottom:8px;
+    }
+    .drop-zone .mini-card{
+      display:block;
+      margin:8px 0;
+      border-radius:12px;
+    }
+    .option{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:16px;
+      margin:10px 0;
+      cursor:pointer;
+    }
+    .option input{width:auto;margin-top:6px}
+    .option:hover{background:#fbfffc;border-color:#b8d1bf}
+    .checks{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      margin:12px 0;
+    }
+    .checks label{
+      margin:0;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px 12px;
+      background:#fff;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      font-weight:700;
+    }
+    .checks input{width:auto}
+    .result{
+      display:none;
+      margin-top:22px;
+      background:linear-gradient(160deg,#f8fff9,#fff8ea);
+      border:1px solid #d6e9d9;
+      border-radius:22px;
+      padding:24px;
+      box-shadow:var(--shadow);
+    }
+    .result.show{display:block}
+    .score-large{
+      font-size:44px;
+      font-weight:900;
+      color:var(--green-dark);
+      line-height:1;
+    }
+    .score-cards{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+      margin:18px 0;
+    }
+    .score-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+    }
+    .score-card strong{
+      display:block;
+      font-size:22px;
+      color:var(--green-dark);
+    }
+    .teacher-login{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:10px;
+      align-items:end;
+      max-width:520px;
+    }
+    .dashboard{
+      display:none;
+      margin-top:18px;
+    }
+    .dashboard.show{display:block}
+    .stat-grid{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:12px;
+      margin-bottom:16px;
+    }
+    .stat{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:15px;
+      text-align:center;
+    }
+    .stat b{
+      display:block;
+      font-size:25px;
+      color:var(--green-dark);
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:#fff;
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid var(--line);
+    }
+    th,td{
+      border-bottom:1px solid var(--line);
+      padding:12px;
+      text-align:left;
+      font-size:14px;
+      vertical-align:top;
+    }
+    th{
+      background:#f1f8f3;
+      color:#214f33;
+    }
+    tr:last-child td{border-bottom:0}
+    .modal{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.38);
+      z-index:99;
+      padding:24px;
+      overflow:auto;
+    }
+    .modal.show{display:block}
+    .modal-content{
+      max-width:760px;
+      margin:40px auto;
+      background:#fff;
+      border-radius:22px;
+      padding:24px;
+      box-shadow:0 25px 80px rgba(0,0,0,.25);
+    }
+    .footer{
+      margin-top:30px;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .hidden{display:none!important}
+    .muted{color:var(--muted)}
+    .mt{margin-top:16px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+    .hero-visual{
+      position:relative;
+      min-height:330px;
+      border-radius:22px;
+      overflow:hidden;
+      background:linear-gradient(180deg,#dff2e5 0%,#f9fff9 48%,#fff9ec 100%);
+      border:1px solid #d4e8d9;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.65);
+    }
+    .hero-visual svg{
+      width:100%;
+      height:100%;
+      min-height:330px;
+      display:block;
+    }
+    .visual-label{
+      position:absolute;
+      left:16px;
+      top:16px;
+      background:rgba(255,255,255,.88);
+      border:1px solid rgba(217,231,221,.9);
+      border-radius:999px;
+      padding:7px 13px;
+      font-weight:800;
+      color:var(--green-dark);
+      box-shadow:0 8px 18px rgba(31,95,59,.10);
+    }
+    .visual-note{
+      position:absolute;
+      right:16px;
+      bottom:16px;
+      max-width:210px;
+      background:rgba(255,255,255,.90);
+      border:1px solid rgba(217,231,221,.9);
+      border-radius:16px;
+      padding:12px;
+      font-size:13px;
+      color:#315d42;
+      box-shadow:0 8px 18px rgba(31,95,59,.10);
+    }
+    .image-strip{
+      display:grid;
+      grid-template-columns:1.1fr .95fr .95fr;
+      gap:16px;
+      margin-top:18px;
+    }
+    .image-card{
+      position:relative;
+      overflow:hidden;
+      border-radius:20px;
+      border:1px solid var(--line);
+      background:#fff;
+      box-shadow:0 12px 24px rgba(31,95,59,.10);
+      min-height:210px;
+    }
+    .image-card svg{
+      display:block;
+      width:100%;
+      height:160px;
+      background:linear-gradient(180deg,#effaf2,#fffaf0);
+    }
+    .image-card-body{
+      padding:14px 16px 16px;
+    }
+    .image-card-body b{
+      color:var(--green-dark);
+      font-size:17px;
+    }
+    .image-card-body p{
+      margin:4px 0 0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.55;
+    }
+    .floating-tag{
+      position:absolute;
+      top:12px;
+      right:12px;
+      background:rgba(255,255,255,.88);
+      color:var(--green-dark);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:5px 10px;
+      font-size:12px;
+      font-weight:800;
+    }
+    .home-guide{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+      margin-top:18px;
+    }
+    .guide-card{
+      border-radius:18px;
+      padding:16px;
+      background:linear-gradient(180deg,#ffffff,#f7fcf8);
+      border:1px solid var(--line);
+      box-shadow:0 8px 18px rgba(31,95,59,.07);
+    }
+    .guide-card .num{
+      width:32px;
+      height:32px;
+      border-radius:11px;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      background:linear-gradient(135deg,var(--green),#78ad65);
+      font-weight:900;
+      margin-bottom:8px;
+    }
+    .guide-card b{color:var(--green-dark)}
+
+
+    .real-photo-card{
+      position:relative;
+      overflow:hidden;
+      border-radius:22px;
+      background:#fff;
+      border:1px solid var(--line);
+      box-shadow:0 12px 28px rgba(31,95,59,.12);
+    }
+    .real-photo-card img{
+      width:100%;
+      height:100%;
+      min-height:310px;
+      object-fit:cover;
+      display:block;
+    }
+    .real-photo-caption{
+      position:absolute;
+      left:16px;
+      right:16px;
+      bottom:16px;
+      background:rgba(255,255,255,.90);
+      border:1px solid rgba(217,231,221,.9);
+      border-radius:16px;
+      padding:12px 14px;
+      color:#284335;
+      box-shadow:0 8px 18px rgba(31,95,59,.10);
+    }
+    .real-photo-caption b{
+      color:var(--green-dark);
+      font-size:17px;
+    }
+    .intercrop-section{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:1fr;
+      gap:16px;
+    }
+    .intercrop-photo{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:0;
+      overflow:hidden;
+      border-radius:22px;
+      background:#fff;
+      border:1px solid var(--line);
+      box-shadow:0 12px 28px rgba(31,95,59,.12);
+    }
+    .intercrop-photo img{
+      width:100%;
+      height:320px;
+      object-fit:cover;
+      display:block;
+    }
+    .intercrop-text{
+      padding:26px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      background:linear-gradient(180deg,#ffffff,#f7fcf8);
+    }
+    .intercrop-text h3{
+      font-size:24px;
+      margin-bottom:10px;
+    }
+    .intercrop-text p{
+      margin:0;
+      color:var(--muted);
+    }
+    .intercrop-comparison{
+      display:block;
+    }
+    .intercrop-images{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:0;
+      background:#fff;
+    }
+    .intercrop-images figure{
+      margin:0;
+      border-right:1px solid var(--line);
+      background:#fff;
+    }
+    .intercrop-images figure:last-child{
+      border-right:none;
+    }
+    .intercrop-images img{
+      width:100%;
+      height:310px;
+      object-fit:contain;
+      background:#f7fcf8;
+      display:block;
+    }
+    .intercrop-images figcaption{
+      padding:10px 14px;
+      font-weight:800;
+      color:var(--green-dark);
+      text-align:center;
+      background:#f7fcf8;
+      border-top:1px solid var(--line);
+    }
+    .intercrop-comparison .intercrop-text{
+      border-top:1px solid var(--line);
+    }
+
+    @media (max-width:900px){
+      .hero,.grid-3,.grid-2,.drag-layout,.select-grid,.drop-grid,.score-cards,.stat-grid,.checks,.image-strip,.home-guide,.intercrop-photo,.intercrop-images{
+        grid-template-columns:1fr;
+      }
+      .intercrop-images figure{
+        border-right:none;
+        border-bottom:1px solid var(--line);
+      }
+      .intercrop-images figure:last-child{
+        border-bottom:none;
+      }
+      h1{font-size:30px}
+      .teacher-login{grid-template-columns:1fr}
+      .nav{align-items:flex-start;flex-direction:column}
+    }
+    @media print{
+      .topbar,.actions,.teacher-login{display:none}
+      body{background:#fff}
+      .card,.task{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-badge">茶</div>
+        <div>
+          <div>因地制宜兴农业</div>
+          <small class="muted">数智探究武夷茶 · 静态预览版</small>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-secondary" onclick="showPage('home')">首页</button>
+        <button class="btn-primary" onclick="showPage('student')">学生作业</button>
+        <button class="btn-secondary" onclick="showPage('teacher')">教师端</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="homePage">
+      <div class="hero">
+        <div class="hero-main card">
+          <span class="eyebrow">八年级地理 · 农业专题 · 生态智慧农业探究作业</span>
+          <h1>因地制宜兴农业<br>数智探究武夷茶</h1>
+          <p class="subtitle">——以武夷山燕子窠生态茶园为例。分析燕子窠生态茶园的种植模式及生态效益与经济效益。</p>
+          <div class="chips">
+            <span class="chip">夏播大豆</span>
+            <span class="chip">冬种油菜</span>
+            <span class="chip">生态效益</span>
+            <span class="chip">经济效益</span>
+            <span class="chip">智慧监测</span>
+            <span class="chip">可持续发展</span>
+          </div>
+          <div class="actions">
+            <button class="btn-primary" onclick="showPage('student')">进入学生作业</button>
+            <button class="btn-secondary" onclick="showPage('teacher')">教师端入口</button>
+          </div>
+        </div>
+        <div class="hero-side card real-photo-card">
+          <img src="assets/ecological-tea-garden.jpg" alt="武夷山生态茶园真实图片">
+          <div class="real-photo-caption">
+            <b>生态茶园真实图</b><br>
+            <span class="muted">山地茶园与自然环境相互依存，体现因地制宜发展农业。</span>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="intercrop-section">
+        <div class="intercrop-photo intercrop-comparison">
+          <div class="intercrop-images">
+            <figure>
+              <img src="assets/intercropping-tea-garden.jpg" alt="茶园套种油菜真实图片">
+              <figcaption>茶园套种图片</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/yanzike-oilseed-green-manure-cycle.png" alt="燕子窠生态茶业套种示意图">
+              <figcaption>燕子窠生态茶业套种示意</figcaption>
+            </figure>
+          </div>
+          <div class="intercrop-text">
+            <h3>茶园套种图片</h3>
+            <p>茶树行间套种油菜等绿肥作物，能够增加土壤有机质，改善茶园生态环境。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section card">
+        <div class="section-title">
+          <div>
+            <h2>作业结构</h2>
+            <p class="muted">三题必做共20分，选做题最高3分，最终成绩满分23分。</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="info-box"><b>任务一：读图识模式</b><br>补全年循环套种链，每空2分，共8分。</div>
+          <div class="info-box"><b>任务二：分类建构</b><br>判断生态效益、经济效益与智慧监测，拖对1个得0.5分，共9分。</div>
+          <div class="info-box"><b>任务三：情境决策</b><br>理解智慧监测如何帮助茶园管理，选对得3分。</div>
+        </div>
+        <div class="info-box mt"><b>选做题：迁移提升</b><br>为家乡农业设计“生态 + 科技”方案，最高3分：选产品1分，方案2分，不完成不扣分。</div>
+      </div>
+    </section>
+
+    <section id="studentPage" class="hidden">
+      <div class="section card">
+        <div class="section-title">
+          <div>
+            <h2>学生作业</h2>
+            <p class="muted">请先填写信息，再完成三个必做任务。选做题完成质量较高可得3分。</p>
+          </div>
+          <span class="score-pill">必做20分 + 选做3分</span>
+        </div>
+
+        <div class="grid-3">
+          <div><label>姓名</label><input id="studentName" placeholder="请输入姓名"></div>
+          <div><label>班级</label><input id="studentClass" placeholder="如：八年1班"></div>
+          <div><label>小组</label><input id="studentGroup" placeholder="如：第2组"></div>
+        </div>
+
+        <div class="info-box mt">
+          <b>学习目标：</b>
+          说出燕子窠生态茶园的年度循环套种模式；分析生态效益和经济效益；理解智慧监测对现代农业管理的作用；能用“因地制宜”的思想解释生态农业发展。
+        </div>
+
+        <div class="actions">
+          <button class="btn-secondary" onclick="fillDemo()">一键填入示例答案</button>
+          <button class="btn-warn" onclick="resetStudent()">重置作答</button>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="section-title">
+          <div><h2>任务一：读图识模式</h2><p class="muted">请根据材料，补全燕子窠生态茶园年度循环套种模式。</p></div>
+          <span class="score-pill">8分</span>
+        </div>
+        <div class="select-grid">
+          <div>
+            <label>夏季茶树行间套种</label>
+            <select id="t1_summer_crop">
+              <option value="">请选择</option>
+              <option>大豆</option>
+              <option>水稻</option>
+              <option>小麦</option>
+              <option>玉米</option>
+            </select>
+          </div>
+          <div>
+            <label>夏季套种的主要作用</label>
+            <select id="t1_summer_effect">
+              <option value="">请选择</option>
+              <option>根瘤菌固氮，提高土壤氮素含量</option>
+              <option>增加建筑用地</option>
+              <option>减少光照监测</option>
+              <option>提高道路密度</option>
+            </select>
+          </div>
+          <div>
+            <label>冬季茶树行间套种</label>
+            <select id="t1_winter_crop">
+              <option value="">请选择</option>
+              <option>油菜</option>
+              <option>甘蔗</option>
+              <option>棉花</option>
+              <option>高粱</option>
+            </select>
+          </div>
+          <div>
+            <label>冬季套种的主要作用</label>
+            <select id="t1_winter_effect">
+              <option value="">请选择</option>
+              <option>活化土壤中难溶性磷钾元素，提高养分吸收效率</option>
+              <option>扩大城市建设面积</option>
+              <option>降低茶叶品质</option>
+              <option>增加化肥依赖</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn-primary" onclick="submitTask1()">提交本题</button>
+        </div>
+        <div id="fb1" class="feedback"></div>
+      </div>
+
+      <div class="task">
+        <div class="section-title">
+          <div><h2>任务二：分类建构</h2><p class="muted">请把卡片拖入“生态效益、经济效益、智慧监测”对应区域。</p></div>
+          <span class="score-pill">9分</span>
+        </div>
+        <div class="drag-layout">
+          <div>
+            <h3>待分类卡片</h3>
+            <div id="cardsBank" class="cards-bank"></div>
+          </div>
+          <div class="drop-grid">
+            <div class="drop-zone" data-zone="eco"><h4>生态效益</h4></div>
+            <div class="drop-zone" data-zone="economic"><h4>经济效益</h4></div>
+            <div class="drop-zone" data-zone="smart"><h4>智慧监测</h4></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn-primary" onclick="submitTask2()">提交本题</button>
+          <button class="btn-secondary" onclick="autoClassify()">自动放入正确分类</button>
+          <button class="btn-warn" onclick="renderCards()">重置分类</button>
+        </div>
+        <div id="fb2" class="feedback"></div>
+      </div>
+
+      <div class="task">
+        <div class="section-title">
+          <div><h2>任务三：智慧农业情境决策</h2><p class="muted">阅读情境，选择最合理的茶园管理方案。</p></div>
+          <span class="score-pill">3分</span>
+        </div>
+        <div class="info-box">
+          连续多日高温少雨，茶园土壤水分下降。小型气象监测站显示：土壤湿度偏低，未来两天仍无明显降雨，光照较强，茶树蒸腾作用增强。茶园管理人员应该怎么做？
+        </div>
+        <label class="option"><input type="radio" name="t3" value="A"> A. 按经验大量浇水，不看监测数据。</label>
+        <label class="option"><input type="radio" name="t3" value="B"> B. 根据土壤湿度数据进行智慧灌溉。</label>
+        <label class="option"><input type="radio" name="t3" value="C"> C. 暂停管理，等待自然降雨。</label>
+        <label class="option"><input type="radio" name="t3" value="D"> D. 只增加化肥，不处理水分问题。</label>
+        <div class="actions">
+          <button class="btn-primary" onclick="submitTask3()">提交本题</button>
+        </div>
+        <div id="fb3" class="feedback"></div>
+      </div>
+
+      <div class="task">
+        <div class="section-title">
+          <div><h2>选做题：迁移提升</h2><p class="muted">为家乡农业设计一个“生态 + 科技”方案。完成质量较高可获得加分；不完成不扣分。</p></div>
+          <span class="score-pill">最高3分</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>请选择一种家乡农产品或农业场景</label>
+            <select id="optionalProduct">
+              <option value="">请选择</option>
+              <option>水稻</option>
+              <option>柑橘</option>
+              <option>茶叶</option>
+              <option>蔬菜</option>
+              <option>葡萄</option>
+              <option>其他</option>
+            </select>
+          </div>
+          <div>
+            <label>其他农产品</label>
+            <input id="optionalOther" placeholder="选择“其他”时填写">
+          </div>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" value="套种绿肥作物">套种绿肥作物</label>
+          <label><input type="checkbox" value="减少化肥农药">减少化肥农药</label>
+          <label><input type="checkbox" value="保护生物多样性">保护生物多样性</label>
+          <label><input type="checkbox" value="使用智慧监测设备">使用智慧监测设备</label>
+          <label><input type="checkbox" value="发展生态品牌">发展生态品牌</label>
+          <label><input type="checkbox" value="发展研学或乡村旅游">发展研学或乡村旅游</label>
+        </div>
+        <label>我的生态智慧农业方案</label>
+        <textarea id="optionalText" placeholder="例如：我选择柑橘果园。可以在果园行间套种大豆、油菜等绿肥作物……"></textarea>
+        <div class="actions">
+          <button class="btn-primary" onclick="submitOptionalTask()">提交选做题</button>
+        </div>
+        <div id="fbOpt" class="feedback"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" onclick="submitHomework()">提交作业并查看评价</button>
+        <button class="btn-secondary" onclick="window.print()">打印当前页面</button>
+      </div>
+
+      <div id="resultBox" class="result"></div>
+    </section>
+
+    <section id="teacherPage" class="hidden">
+      <div class="section card">
+        <div class="section-title">
+          <div>
+            <h2>教师端</h2>
+            <p class="muted">正式部署版使用服务器接口保存提交数据，教师端可查看学生提交统计。</p>
+          </div>
+          <span class="score-pill">口令：tea2026</span>
+        </div>
+        <div class="teacher-login">
+          <div>
+            <label>请输入教师口令</label>
+            <input id="teacherPass" type="password" placeholder="请输入 tea2026">
+          </div>
+          <button class="btn-primary" onclick="loginTeacher()">进入教师端</button>
+        </div>
+
+        <div id="teacherDashboard" class="dashboard">
+          <div class="actions">
+            <button class="btn-secondary" onclick="loadTeacherData()">刷新数据</button>
+            <button class="btn-secondary" onclick="seedDemoData()">生成模拟班级数据</button>
+            <button class="btn-secondary" onclick="exportCSV()">导出 CSV</button>
+            <button class="btn-danger" onclick="clearData()">清空数据</button>
+          </div>
+          <div id="stats" class="stat-grid"></div>
+          <div id="commonIssues" class="info-box mt"></div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>姓名</th>
+                  <th>班级</th>
+                  <th>小组</th>
+                  <th>任务一</th>
+                  <th>任务二</th>
+                  <th>任务三</th>
+                  <th>必做分</th>
+                  <th>加分</th>
+                  <th>最终分</th>
+                  <th>等级</th>
+                  <th>详情</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">CODEX网页作业版 · 本地运行或部署后访问 index.html 即可打开 · 不需要后端服务</div>
+  </main>
+
+  <div id="detailModal" class="modal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <div class="section-title">
+        <h2>学生作业详情</h2>
+        <button class="btn-secondary" onclick="document.getElementById('detailModal').classList.remove('show')">关闭</button>
+      </div>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+<script>
+  const cards = [
+    {text:"大豆根瘤菌固氮", zone:"eco"},
+    {text:"油菜活化磷钾", zone:"eco"},
+    {text:"减少化肥使用", zone:"eco"},
+    {text:"保护生物多样性", zone:"eco"},
+    {text:"减少病虫害", zone:"eco"},
+    {text:"固碳效应", zone:"eco"},
+    {text:"降低生产成本", zone:"economic"},
+    {text:"茶叶品质提升", zone:"economic"},
+    {text:"品牌价值增加", zone:"economic"},
+    {text:"生态旅游增收", zone:"economic"},
+    {text:"碳交易潜力", zone:"economic"},
+    {text:"土壤温湿度监测", zone:"smart"},
+    {text:"土壤pH值检测", zone:"smart"},
+    {text:"天气预报预警", zone:"smart"},
+    {text:"光照监测", zone:"smart"},
+    {text:"智慧灌溉", zone:"smart"},
+    {text:"病虫害预警", zone:"smart"},
+    {text:"手机实时查看数据", zone:"smart"}
+  ];
+
+  const zoneLabels = {eco:"生态效益", economic:"经济效益", smart:"智慧监测"};
+  let teacherCache = [];
+
+  function showPage(page){
+    document.getElementById("homePage").classList.toggle("hidden", page !== "home");
+    document.getElementById("studentPage").classList.toggle("hidden", page !== "student");
+    document.getElementById("teacherPage").classList.toggle("hidden", page !== "teacher");
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function makeCard(item, index){
+    const div = document.createElement("div");
+    div.className = "mini-card";
+    div.textContent = item.text;
+    div.draggable = true;
+    div.dataset.zone = item.zone;
+    div.dataset.text = item.text;
+    div.dataset.id = index + "-" + Math.random().toString(36).slice(2);
+    div.addEventListener("dragstart", e => {
+      e.dataTransfer.setData("text/plain", JSON.stringify({
+        text: div.dataset.text,
+        zone: div.dataset.zone,
+        id: div.dataset.id
+      }));
+      setTimeout(()=>div.classList.add("hidden"), 0);
+    });
+    div.addEventListener("dragend", () => div.classList.remove("hidden"));
+    return div;
+  }
+
+  function renderCards(){
+    const bank = document.getElementById("cardsBank");
+    bank.innerHTML = "";
+    document.querySelectorAll(".drop-zone").forEach(z => z.innerHTML = `<h4>${zoneLabels[z.dataset.zone]}</h4>`);
+    cards.forEach((item, index) => bank.appendChild(makeCard(item, index)));
+    document.getElementById("fb2").className = "feedback";
+    document.getElementById("fb2").textContent = "";
+  }
+
+  function setupDropZones(){
+    document.querySelectorAll(".drop-zone, #cardsBank").forEach(zone => {
+      zone.addEventListener("dragover", e => {
+        e.preventDefault();
+        zone.classList.add("over");
+      });
+      zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+      zone.addEventListener("drop", e => {
+        e.preventDefault();
+        zone.classList.remove("over");
+        const data = JSON.parse(e.dataTransfer.getData("text/plain"));
+        const existing = [...document.querySelectorAll(".mini-card")].find(c => c.dataset.id === data.id);
+        const card = existing || makeCard(data, Math.floor(Math.random()*10000));
+        zone.appendChild(card);
+      });
+    });
+  }
+
+  function autoClassify(){
+    renderCards();
+    cards.forEach((item, index) => {
+      const zone = document.querySelector(`.drop-zone[data-zone="${item.zone}"]`);
+      zone.appendChild(makeCard(item, index));
+    });
+    document.getElementById("cardsBank").innerHTML = "";
+  }
+
+  function fmtScore(value){
+    const n = Number(value || 0);
+    return Number.isInteger(n) ? String(n) : n.toFixed(1);
+  }
+
+  function task1Score(){
+    let score = 0;
+    const checks = [
+      ["t1_summer_crop", "大豆", 2],
+      ["t1_summer_effect", "根瘤菌固氮，提高土壤氮素含量", 2],
+      ["t1_winter_crop", "油菜", 2],
+      ["t1_winter_effect", "活化土壤中难溶性磷钾元素，提高养分吸收效率", 2]
+    ];
+    checks.forEach(([id, answer, pts]) => {
+      if(document.getElementById(id).value === answer) score += pts;
+    });
+    const fb = document.getElementById("fb1");
+    fb.className = "feedback show " + (score === 8 ? "" : "bad");
+    fb.innerHTML = `
+      <b>本题得分：${fmtScore(score)}/8</b><br>
+      <b>正确答案：</b>夏季茶树行间套种“大豆”，主要作用是“根瘤菌固氮，提高土壤氮素含量”；冬季茶树行间套种“油菜”，主要作用是“活化土壤中难溶性磷钾元素，提高养分吸收效率”。<br>
+      <b>简短反馈：</b>${score === 8 ? "回答正确，能准确识别燕子窠生态茶园的年度循环套种模式。" : "请重点区分夏季大豆的固氮作用和冬季油菜的活化磷钾作用。每空2分。"}
+    `;
+    return score;
+  }
+
+  function getTask2Data(){
+    let correct = 0;
+    let totalPlaced = 0;
+    const placements = [];
+    document.querySelectorAll(".drop-zone").forEach(zone => {
+      const zoneName = zone.dataset.zone;
+      zone.querySelectorAll(".mini-card").forEach(card => {
+        totalPlaced++;
+        const isCorrect = card.dataset.zone === zoneName;
+        if(isCorrect) correct++;
+        placements.push({text: card.dataset.text, placed: zoneName, correctZone: card.dataset.zone, isCorrect});
+      });
+    });
+    const score = Number((correct * 0.5).toFixed(1));
+    return {score, correct, totalPlaced, placements};
+  }
+
+  function task2Score(){
+    const data = getTask2Data();
+    const fb = document.getElementById("fb2");
+    fb.className = "feedback show " + (data.score === 9 ? "" : "bad");
+    fb.innerHTML = `
+      <b>本题得分：${fmtScore(data.score)}/9</b><br>
+      <b>正确答案：</b><br>
+      生态效益：大豆根瘤菌固氮、油菜活化磷钾、减少化肥使用、保护生物多样性、减少病虫害、固碳效应。<br>
+      经济效益：降低生产成本、茶叶品质提升、品牌价值增加、生态旅游增收、碳交易潜力。<br>
+      智慧监测：土壤温湿度监测、土壤pH值检测、天气预报预警、光照监测、智慧灌溉、病虫害预警、手机实时查看数据。<br>
+      <b>简短反馈：</b>已放置 ${data.totalPlaced}/${cards.length} 张卡片，正确分类 ${data.correct}/${cards.length} 张；每拖对1个得0.5分。${data.score === 9 ? "分类全部正确，能够区分生态效益、经济效益和智慧监测三类作用。" : "建议重新辨析：改善环境和土壤属于生态效益，增加收入和品质属于经济效益，数据采集与预警属于智慧监测。"}
+    `;
+    return data.score;
+  }
+
+  function task3Score(){
+    const selected = document.querySelector('input[name="t3"]:checked')?.value || "";
+    const score = selected === "B" ? 3 : 0;
+    const fb = document.getElementById("fb3");
+    fb.className = "feedback show " + (score ? "" : "bad");
+    fb.innerHTML = `
+      <b>本题得分：${fmtScore(score)}/3</b><br>
+      <b>正确答案：</b>B. 根据土壤湿度数据进行智慧灌溉。<br>
+      <b>简短反馈：</b>${score ? "回答正确。智慧农业强调依据监测数据进行精准管理。" : "这道题建议选择 B。连续高温少雨时，应依据土壤湿度、光照和天气预报进行按需灌溉，而不是只凭经验或等待降雨。"}
+    `;
+    return score;
+  }
+
+  function optionalScore(){
+    const product = document.getElementById("optionalProduct").value || document.getElementById("optionalOther").value.trim();
+    const text = document.getElementById("optionalText").value.trim();
+    const checked = [...document.querySelectorAll(".checks input:checked")].map(i=>i.value);
+    const fb = document.getElementById("fbOpt");
+    const keywords = ["套种","绿肥","化肥","农药","智慧","监测","灌溉","病虫害","生态","品牌","收入","品质","生物多样性","可持续"];
+    const hit = keywords.filter(k => text.includes(k)).length;
+    let score = 0;
+    if(product) score += 1;
+    let planScore = 0;
+    if(text.length >= 15 || checked.length >= 1) planScore += 1;
+    if((text.length >= 30 && hit >= 2) || checked.length >= 3) planScore += 1;
+    score += Math.min(2, planScore);
+    fb.className = "feedback show " + (score === 3 ? "" : "bad");
+    fb.innerHTML = `
+      <b>选做题得分：${fmtScore(score)}/3</b><br>
+      <b>参考答案：</b>选择一种家乡农产品得1分；能够提出生态智慧农业方案得2分。方案可包括：套种绿肥作物、减少化肥农药、保护生物多样性、使用智慧监测设备、智慧灌溉、病虫害预警、发展生态品牌或研学旅游等。<br>
+      <b>简短反馈：</b>${score === 3 ? "选做题完成较好，能把燕子窠经验迁移到家乡农业方案中。" : "选做题还可以补充具体农产品，并从生态保护和智慧监测两个角度完善方案。"}
+    `;
+    return score;
+  }
+
+  function submitTask1(){ task1Score(); }
+  function submitTask2(){ task2Score(); }
+  function submitTask3(){ task3Score(); }
+  function submitOptionalTask(){ optionalScore(); }
+
+  function getLevel(finalScore){
+    const percent = Number(finalScore || 0) / 23 * 100;
+    if(percent >= 90) return "优秀";
+    if(percent >= 80) return "良好";
+    if(percent >= 60) return "合格";
+    return "待加强";
+  }
+
+  function buildRecord(){
+    const name = document.getElementById("studentName").value.trim() || "未命名学生";
+    const cls = document.getElementById("studentClass").value.trim() || "未填写";
+    const group = document.getElementById("studentGroup").value.trim() || "未填写";
+    const s1 = task1Score();
+    const s2Data = getTask2Data();
+    task2Score();
+    const s3 = task3Score();
+    const bonus = optionalScore();
+    const base = s1 + s2Data.score + s3;
+    const finalScore = Math.min(23, base + bonus);
+    const level = getLevel(finalScore);
+    const product = document.getElementById("optionalProduct").value || document.getElementById("optionalOther").value.trim() || "";
+    const checked = [...document.querySelectorAll(".checks input:checked")].map(i=>i.value);
+    const optionalText = document.getElementById("optionalText").value.trim();
+
+    return {
+      time: new Date().toLocaleString(),
+      name, class: cls, group,
+      s1, s2: s2Data.score, s3, base, bonus, finalScore, level,
+      task2: s2Data,
+      t1: {
+        summerCrop: document.getElementById("t1_summer_crop").value,
+        summerEffect: document.getElementById("t1_summer_effect").value,
+        winterCrop: document.getElementById("t1_winter_crop").value,
+        winterEffect: document.getElementById("t1_winter_effect").value,
+      },
+      t3: document.querySelector('input[name="t3"]:checked')?.value || "",
+      optional: { product, checked, optionalText }
+    };
+  }
+
+  async function submitHomework(){
+    const record = buildRecord();
+    await saveSubmission(record);
+    const resultBox = document.getElementById("resultBox");
+    resultBox.className = "result show";
+    resultBox.innerHTML = `
+      <div class="section-title">
+        <div>
+          <h2>作业提交成功</h2>
+          <p class="muted">${escapeHTML(record.name)}｜${escapeHTML(record.class)}｜${escapeHTML(record.group)}</p>
+        </div>
+        <div class="score-large">${record.finalScore}</div>
+      </div>
+      <div class="score-cards">
+        <div class="score-card"><span>必做题得分</span><strong>${fmtScore(record.base)}/20</strong></div>
+        <div class="score-card"><span>选做题得分</span><strong>${fmtScore(record.bonus)}/3</strong></div>
+        <div class="score-card"><span>最终得分</span><strong>${fmtScore(record.finalScore)}/23</strong></div>
+        <div class="score-card"><span>等级</span><strong>${record.level}</strong></div>
+      </div>
+      <div class="info-box">
+        <b>综合评价：</b><br>
+        你能抓住“大豆固氮、油菜活化磷钾、减少化肥、品质提升、智慧监测”等关键信息，理解燕子窠生态茶园因地制宜发展农业的做法。
+        ${record.finalScore >= 21 ? "表现优秀，能够从生态、经济和科技管理角度进行综合分析。" : "继续提升时，可以进一步说明生态效益、经济效益和科技管理之间的相互关系。"}
+      </div>
+      <div class="grid-2 mt">
+        <div class="info-box"><b>任务一：</b>${fmtScore(record.s1)}/8<br>识别“夏播大豆、冬种油菜”的年度循环套种模式。</div>
+        <div class="info-box"><b>任务二：</b>${fmtScore(record.s2)}/9<br>区分生态效益、经济效益和智慧监测内容。</div>
+        <div class="info-box"><b>任务三：</b>${fmtScore(record.s3)}/3<br>理解智慧监测对精准灌溉和科学管理的作用。</div>
+        <div class="info-box"><b>选做题：</b>${fmtScore(record.bonus)}/3<br>迁移燕子窠经验，设计家乡农业生态智慧方案。</div>
+      </div>
+    `;
+    resultBox.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  async function saveSubmission(record){
+    try{
+      const res = await fetch("/api/submissions", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(record)
+      });
+      if(!res.ok) throw new Error("API error");
+      return await res.json();
+    }catch(err){
+      const data = JSON.parse(localStorage.getItem("yanzike_submissions") || "[]");
+      data.push(record);
+      localStorage.setItem("yanzike_submissions", JSON.stringify(data));
+      return record;
+    }
+  }
+
+  async function fetchSubmissions(){
+    try{
+      const res = await fetch("/api/submissions");
+      if(!res.ok) throw new Error("API error");
+      return await res.json();
+    }catch(err){
+      return JSON.parse(localStorage.getItem("yanzike_submissions") || "[]");
+    }
+  }
+
+  function fillDemo(){
+    document.getElementById("studentName").value = "小明";
+    document.getElementById("studentClass").value = "八年1班";
+    document.getElementById("studentGroup").value = "第2组";
+    document.getElementById("t1_summer_crop").value = "大豆";
+    document.getElementById("t1_summer_effect").value = "根瘤菌固氮，提高土壤氮素含量";
+    document.getElementById("t1_winter_crop").value = "油菜";
+    document.getElementById("t1_winter_effect").value = "活化土壤中难溶性磷钾元素，提高养分吸收效率";
+    autoClassify();
+    document.querySelector('input[name="t3"][value="B"]').checked = true;
+    document.getElementById("optionalProduct").value = "柑橘";
+    document.querySelectorAll(".checks input").forEach(i => {
+      i.checked = ["套种绿肥作物","减少化肥农药","使用智慧监测设备","发展生态品牌"].includes(i.value);
+    });
+    document.getElementById("optionalText").value = "我选择柑橘果园。可以在果园行间套种大豆、油菜等绿肥作物，增加土壤养分，减少化肥使用。同时安装小型气象监测设备，实时监测土壤温湿度、光照和天气变化，根据数据进行智慧灌溉和病虫害预警。这样既能保护果园生态环境，又能提升柑橘品质，打造绿色生态品牌，增加农民收入。";
+  }
+
+  function resetStudent(){
+    document.querySelectorAll("#studentPage input, #studentPage select, #studentPage textarea").forEach(el => {
+      if(el.type === "radio" || el.type === "checkbox") el.checked = false;
+      else el.value = "";
+    });
+    renderCards();
+    document.querySelectorAll(".feedback").forEach(f => { f.className = "feedback"; f.textContent = ""; });
+    document.getElementById("resultBox").className = "result";
+    document.getElementById("resultBox").innerHTML = "";
+  }
+
+  function loginTeacher(){
+    const pass = document.getElementById("teacherPass").value;
+    if(pass !== "tea2026"){
+      alert("口令错误。提示：tea2026");
+      return;
+    }
+    document.getElementById("teacherDashboard").classList.add("show");
+    loadTeacherData();
+  }
+
+  async function loadTeacherData(){
+    const data = await fetchSubmissions();
+    teacherCache = data;
+    const stats = document.getElementById("stats");
+    const table = document.getElementById("teacherTable");
+    const issuesBox = document.getElementById("commonIssues");
+    const count = data.length;
+    const avg = arr => arr.length ? (arr.reduce((a,b)=>a+Number(b||0),0)/arr.length).toFixed(1) : "0.0";
+    const pct = arr => arr.length ? Math.round(arr.filter(Boolean).length / arr.length * 100) + "%" : "0%";
+    const task3Rate = pct(data.map(d=>d.t3 === "B"));
+    const requiredPassRate = pct(data.map(d=>Number(d.base||0) >= 12));
+    stats.innerHTML = `
+      <div class="stat"><span>提交人数</span><b>${count}</b></div>
+      <div class="stat"><span>必做平均分/20</span><b>${avg(data.map(d=>d.base))}</b></div>
+      <div class="stat"><span>最终平均分/23</span><b>${avg(data.map(d=>d.finalScore))}</b></div>
+      <div class="stat"><span>任务三正确率</span><b>${task3Rate}</b></div>
+      <div class="stat"><span>必做达标率</span><b>${requiredPassRate}</b></div>
+    `;
+    const issues = buildCommonIssues(data);
+    issuesBox.innerHTML = `<b>共性问题：</b><br>${issues.length ? issues.map(i=>`· ${i}`).join("<br>") : "暂无明显共性问题。"}`;
+    table.innerHTML = data.length ? data.map((d,i)=>`
+      <tr>
+        <td>${escapeHTML(d.name)}</td>
+        <td>${escapeHTML(d.class)}</td>
+        <td>${escapeHTML(d.group)}</td>
+        <td>${fmtScore(d.s1)}/8</td>
+        <td>${fmtScore(d.s2)}/9</td>
+        <td>${fmtScore(d.s3)}/3</td>
+        <td>${fmtScore(d.base)}/20</td>
+        <td>${fmtScore(d.bonus)}/3</td>
+        <td><b>${fmtScore(d.finalScore)}/23</b></td>
+        <td>${d.level}</td>
+        <td><button class="btn-secondary" onclick="showDetail(${i})">查看</button></td>
+      </tr>
+    `).join("") : `<tr><td colspan="11" class="muted">暂无提交数据。可以先在学生端提交，或点击“生成模拟班级数据”。</td></tr>`;
+  }
+
+  function buildCommonIssues(data){
+    if(!data.length) return [];
+    const avgNum = key => data.reduce((sum,d)=>sum+Number(d[key]||0),0)/data.length;
+    const issues = [];
+    if(avgNum("s1") < 6) issues.push("任务一中，部分学生对“夏播大豆固氮、冬种油菜活化磷钾”的年度循环套种模式掌握不够准确。");
+    if(avgNum("s2") < 7) issues.push("任务二中，学生容易混淆生态效益、经济效益和智慧监测三类内容，需要结合关键词重新梳理。");
+    if(data.filter(d=>d.t3 === "B").length / data.length < 0.8) issues.push("任务三中，部分学生没有理解智慧农业应依据监测数据进行精准管理，而不是只凭经验管理。");
+    if(avgNum("bonus") < 2) issues.push("选做题中，迁移应用表达偏弱，可引导学生从生态保护、科技赋能、品质提升和农民增收四个角度完善方案。");
+    if(!issues.length) issues.push("整体完成情况较好，多数学生能够识别套种模式，并能从生态、经济和智慧监测角度理解燕子窠生态茶园。");
+    return issues;
+  }
+
+  function showDetail(index){
+    const d = teacherCache[index];
+    const content = document.getElementById("detailContent");
+    const placements = d.task2?.placements || [];
+    const wrongPlacements = placements.filter(p=>!p.isCorrect).map(p=>`${p.text}：放入${zoneLabels[p.placed] || p.placed}，应为${zoneLabels[p.correctZone] || p.correctZone}`);
+    content.innerHTML = `
+      <div class="grid-2">
+        <div class="info-box"><b>${escapeHTML(d.name)}</b><br>${escapeHTML(d.class)}｜${escapeHTML(d.group)}<br>${escapeHTML(d.time)}</div>
+        <div class="info-box"><b>分数</b><br>任务一 ${fmtScore(d.s1)}/8，任务二 ${fmtScore(d.s2)}/9，任务三 ${fmtScore(d.s3)}/3，必做 ${fmtScore(d.base)}/20，选做 ${fmtScore(d.bonus)}/3，最终 ${fmtScore(d.finalScore)}/23，等级 ${d.level}</div>
+      </div>
+      <div class="task">
+        <h3>任务一答案</h3>
+        <p>夏季：${escapeHTML(d.t1?.summerCrop || "未答")}；作用：${escapeHTML(d.t1?.summerEffect || "未答")}</p>
+        <p>冬季：${escapeHTML(d.t1?.winterCrop || "未答")}；作用：${escapeHTML(d.t1?.winterEffect || "未答")}</p>
+      </div>
+      <div class="task">
+        <h3>任务二分类情况</h3>
+        <p>正确 ${d.task2?.correct ?? "-"}/${cards.length} 张。${wrongPlacements.length ? "错误项：" + escapeHTML(wrongPlacements.join("；")) : "分类全部正确或未记录错误项。"}</p>
+      </div>
+      <div class="task">
+        <h3>任务三答案</h3>
+        <p>选择：${escapeHTML(d.t3 || "未答")}；正确答案：B</p>
+      </div>
+      <div class="task">
+        <h3>选做题</h3>
+        <p><b>农产品：</b>${escapeHTML(d.optional?.product || "未填写")}</p>
+        <p><b>借鉴经验：</b>${escapeHTML((d.optional?.checked || []).join("、") || "未选择")}</p>
+        <p><b>方案：</b>${escapeHTML(d.optional?.optionalText || "未填写")}</p>
+      </div>
+    `;
+    document.getElementById("detailModal").classList.add("show");
+  }
+
+  function closeModal(event){
+    if(event.target.id === "detailModal") event.currentTarget.classList.remove("show");
+  }
+
+  async function seedDemoData(){
+    const names = ["小明","小红","小林","小周","小陈","小许","小郑","小吴","小叶","小刘","小黄","小苏"];
+    const seeded = names.map((name, idx) => {
+      const s1List = [8,8,6,4,8,6,6,4,8,8,6,8];
+      const s2CorrectList = [18,16,13,10,18,15,12,9,17,14,13,16];
+      const s3List = [3,3,3,0,3,3,3,0,3,3,3,3];
+      const bonusList = [3,2,1,0,3,2,1,0,3,2,1,3];
+      const s1 = s1List[idx];
+      const correct = s2CorrectList[idx];
+      const s2 = Number((correct * 0.5).toFixed(1));
+      const s3 = s3List[idx];
+      const base = Number((s1 + s2 + s3).toFixed(1));
+      const bonus = bonusList[idx];
+      const finalScore = Math.min(23, Number((base + bonus).toFixed(1)));
+      return {
+        time: new Date(Date.now() - idx*3600000).toLocaleString(),
+        name,
+        class:"八年1班",
+        group:"第" + ((idx%4)+1) + "组",
+        s1, s2, s3, base, bonus, finalScore, level:getLevel(finalScore),
+        task2:{score:s2, correct, totalPlaced:cards.length, placements:[]},
+        t1:{summerCrop:"大豆",summerEffect:"根瘤菌固氮，提高土壤氮素含量",winterCrop:"油菜",winterEffect:"活化土壤中难溶性磷钾元素，提高养分吸收效率"},
+        t3: idx === 3 || idx === 7 ? "A" : "B",
+        optional:{product:idx%2?"水稻":"柑橘", checked:["套种绿肥作物","使用智慧监测设备","减少化肥农药"], optionalText:"借鉴燕子窠生态茶园经验，结合套种绿肥作物和智慧监测设备，减少化肥农药使用，提升农产品品质，促进生态保护和农民增收。"}
+      };
+    });
+    try{
+      const res = await fetch("/api/submissions/seed", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({records:seeded})});
+      if(!res.ok) throw new Error("API error");
+    }catch(err){
+      localStorage.setItem("yanzike_submissions", JSON.stringify(seeded));
+    }
+    loadTeacherData();
+  }
+
+  function exportCSV(){
+    const data = teacherCache;
+    if(!data.length){ alert("暂无数据可导出"); return; }
+    const header = ["提交时间","姓名","班级","小组","任务一","任务二","任务三","必做分","选做加分","最终分","等级","任务三答案","选做农产品","选做经验","选做方案"];
+    const rows = data.map(d => [
+      d.time,d.name,d.class,d.group,d.s1,d.s2,d.s3,d.base,d.bonus,d.finalScore,d.level,d.t3,d.optional?.product,(d.optional?.checked||[]).join("、"),d.optional?.optionalText
+    ]);
+    const csv = [header, ...rows].map(row => row.map(cell => `"${String(cell ?? "").replaceAll('"','""')}"`).join(",")).join("\n");
+    const blob = new Blob(["\ufeff" + csv], {type:"text/csv;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "燕子窠生态茶园作业数据.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function clearData(){
+    if(confirm("确定清空所有提交数据吗？")){
+      try{
+        const res = await fetch("/api/submissions", {method:"DELETE"});
+        if(!res.ok) throw new Error("API error");
+      }catch(err){
+        localStorage.removeItem("yanzike_submissions");
+      }
+      loadTeacherData();
+    }
+  }
+
+  function escapeHTML(str){
+    return String(str ?? "").replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+  }
+
+  setupDropZones();
+  renderCards();
+</script>
+</body>
+</html>

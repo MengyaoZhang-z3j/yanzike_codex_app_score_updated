@@ -1,0 +1,16 @@
+{
+  "name": "yanzike-tea-agriculture-app",
+  "version": "1.0.0",
+  "description": "因地制宜兴农业 · 数智探究武夷茶交互式网页作业",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
